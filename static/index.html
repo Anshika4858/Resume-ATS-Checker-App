@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATS Resume Checker</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="container">
+        <header class="header">
+          <div>
+            <div class="badge">ATS</div>
+            <h1 class="title">Resume Checker</h1>
+            <p class="subtitle">Upload your resume, paste a job description, and get an ATS-style match score.</p>
+          </div>
+          <a class="link" href="/health" target="_blank" rel="noreferrer">API Health</a>
+        </header>
+
+        <main class="grid">
+          <section class="card">
+            <h2 class="card-title">1) Upload resume</h2>
+            <p class="muted">PDF only. For best results, use a text-based PDF (not scanned images).</p>
+
+            <div class="upload">
+              <input id="resumeFile" type="file" accept="application/pdf" />
+              <div class="file-meta" id="fileMeta">No file selected</div>
+            </div>
+
+            <h2 class="card-title mt">2) Paste job description</h2>
+            <textarea id="jobDescription" class="textarea" placeholder="Paste the job description here..."></textarea>
+
+            <div class="actions">
+              <button id="analyzeBtn" class="btn primary" type="button">Analyze</button>
+              <button id="resetBtn" class="btn" type="button">Reset</button>
+            </div>
+
+            <div id="errorBox" class="alert hidden" role="alert"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Results</h2>
+              <div id="spinner" class="spinner hidden" aria-label="Loading"></div>
+            </div>
+
+            <div id="emptyState" class="empty">
+              <div class="empty-title">Ready when you are</div>
+              <div class="muted">Upload a PDF and add the job description to see your ATS score.</div>
+            </div>
+
+            <div id="results" class="hidden">
+              <div class="score">
+                <div class="score-row">
+                  <div class="score-label">ATS Score</div>
+                  <div id="scoreValue" class="score-value">—</div>
+                </div>
+                <div class="progress">
+                  <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="muted small">Tip: tailor your summary + skills to match the most important keywords.</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3 class="section-title">Missing keywords</h3>
+                <div id="keywords" class="chips"></div>
+                <div id="keywordsEmpty" class="muted small hidden">No missing keywords detected.</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3 class="section-title">Suggestions</h3>
+                <ul id="suggestions" class="list"></ul>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <div class="row">
+                  <h3 class="section-title">Job role detection</h3>
+                  <div id="roleBadge" class="pill hidden"></div>
+                </div>
+                <div class="muted small">We infer the role from the job description keywords.</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3 class="section-title">Skill match breakdown</h3>
+                <div id="skills" class="skill-list"></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div>
+                <h3 class="section-title">AI-style suggestions (NLP)</h3>
+                <ul id="aiSuggestions" class="list"></ul>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="actions">
+                <button id="downloadBtn" class="btn primary" type="button">Download improved resume (TXT)</button>
+              </div>
+
+              <details class="details">
+                <summary>View extracted resume text (highlighted)</summary>
+                <div id="highlightedResume" class="pre html-pre"></div>
+                <pre id="extractedText" class="pre"></pre>
+              </details>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="muted small">No frameworks. Vanilla HTML/CSS/JS.</div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
